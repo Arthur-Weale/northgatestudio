@@ -1,0 +1,17 @@
+Peak Physio and Wellness demo image credits
+
+All images below were downloaded from Pexels and saved locally in this demo's images folder. Each local file is under 200 KB. Pexels marks the source photos as free to use; no watermark is included.
+
+hero-rehabilitation.jpg
+Source: “Physical Therapist Assisting Patient in Rehab Session” by Andrea Prochilo
+https://www.pexels.com/photo/physical-therapist-assisting-patient-in-rehab-session-31234755/
+
+physio-session.jpg
+Source: “Physiotherapist Instructing Patient” by Funkcinės Terapijos Centras
+https://www.pexels.com/photo/physiotherapist-instructing-patient-20860594/
+
+return-to-movement.jpg
+Source: “Physiotherapist Exercising with a Patient” by Funkcinės Terapijos Centras
+https://www.pexels.com/photo/physiotherapist-exercising-with-a-patient-20860617/
+
+Pexels license information: https://www.pexels.com/license/
