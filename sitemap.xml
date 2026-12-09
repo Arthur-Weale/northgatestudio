@@ -1,7 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://northgatestudio.co.za/</loc></url>
   <url><loc>https://northgatestudio.co.za/work/</loc></url>
+  <url><loc>https://northgatestudio.co.za/policies/</loc></url>
+  <url><loc>https://northgatestudio.co.za/privacy-policy/</loc></url>
+  <url><loc>https://northgatestudio.co.za/terms-of-service/</loc></url>
+  <url><loc>https://northgatestudio.co.za/pricing-and-payment-policy/</loc></url>
+  <url><loc>https://northgatestudio.co.za/revisions-and-content-policy/</loc></url>
+  <url><loc>https://northgatestudio.co.za/website-care-policy/</loc></url>
+  <url><loc>https://northgatestudio.co.za/third-party-services-policy/</loc></url>
   <url><loc>https://northgatestudio.co.za/demo/bright-smile-dental/</loc></url>
   <url><loc>https://northgatestudio.co.za/demo/peak-physio/</loc></url>
   <url><loc>https://northgatestudio.co.za/demo/ironhouse-gym/</loc></url>
