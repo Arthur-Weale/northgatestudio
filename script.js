@@ -10,7 +10,7 @@ const WORK_PROJECTS = [
  */
 const SITE_CONFIG = {
   whatsappNumber: "",
-  bookingUrl: "",
+  bookingUrl: "https://calendar.app.google/uX8H6k63UsRtKRHt8",
   contactEmail: "",
   facebookUrl: "",
   instagramUrl: ""
