@@ -1,26 +1,19 @@
-// Add new portfolio entries here; the two examples below are ready to enable later.
+// Demonstration projects only; do not represent these concepts as client work.
 const WORK_PROJECTS = [
-  { name: "Bright Smile Dental", niche: "Dental practice", description: "A warm, welcoming website concept for a modern family dentist.", url: "/demo/bright-smile-dental/", thumbnailScale: 0.25 },
-  { name: "Peak Physio and Wellness", niche: "Physiotherapy clinic", description: "A confident, energetic physio studio focused on helping people move with confidence.", url: "/demo/peak-physio/", thumbnailScale: 0.25 },
-  { name: "Ironhouse Fitness", niche: "Gym and personal training", description: "A high-energy strength studio built around coaching, community and steady progress.", url: "/demo/ironhouse-gym/", thumbnailScale: 0.25 }
-  // ,{ name: "Northside Physio", niche: "Physiotherapy", description: "A clear, calm website concept for a local physio practice.", url: "/demo/northside-physio/", thumbnailScale: 0.25 }
-  // ,{ name: "Studio Bloom", niche: "Salon", description: "A polished website concept for a neighbourhood salon.", url: "/demo/studio-bloom/", thumbnailScale: 0.25 }
+  { name: "Bright Smile Dental", niche: "Demo · Dental practice", description: "A warm website concept for a dental practice, with an appointment booking experience.", url: "/demo/bright-smile-dental/", thumbnailScale: 0.25 },
+  { name: "Peak Physio", niche: "Demo · Physiotherapy", description: "A confident website concept for a physiotherapy and wellness clinic.", url: "/demo/peak-physio/", thumbnailScale: 0.25 },
+  { name: "Ironhouse Gym", niche: "Demo · Fitness", description: "A high-energy website concept for a strength training studio.", url: "/demo/ironhouse-gym/", thumbnailScale: 0.25 }
 ];
 
 /*
- * PLACEHOLDERS TO REPLACE BEFORE LAUNCH:
- * - Pricing: "R X,XXX" values in the pricing cards in index.html
- * - Phone/WhatsApp number: South African international format, digits only
- * - Booking URL: Google Calendar appointment schedule or booking widget
- * - Contact email and social profile URLs
- * - Sample work visuals and Arthur's portrait
+ * Optional contact destinations. Empty values keep unconfigured links hidden.
  */
 const SITE_CONFIG = {
-  whatsappNumber: "27000000000",
-  bookingUrl: "https://calendar.google.com/calendar/appointments/",
-  contactEmail: "hello@example.com",
-  facebookUrl: "https://www.facebook.com/",
-  instagramUrl: "https://www.instagram.com/"
+  whatsappNumber: "",
+  bookingUrl: "",
+  contactEmail: "",
+  facebookUrl: "",
+  instagramUrl: ""
 };
 
 const menuToggle = document.querySelector(".menu-toggle");
@@ -88,32 +81,42 @@ if ("IntersectionObserver" in window) {
 }
 
 document.querySelectorAll("[data-booking-link]").forEach((link) => {
-  link.href = SITE_CONFIG.bookingUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
+  if (SITE_CONFIG.bookingUrl) {
+    link.href = SITE_CONFIG.bookingUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  } else link.hidden = true;
 });
 
 document.querySelectorAll("[data-whatsapp-link]").forEach((link) => {
-  link.href = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
+  if (SITE_CONFIG.whatsappNumber) {
+    link.href = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  } else link.hidden = true;
 });
 
 document.querySelectorAll("[data-email-link]").forEach((link) => {
-  link.href = `mailto:${SITE_CONFIG.contactEmail}`;
-  link.textContent = SITE_CONFIG.contactEmail;
+  if (SITE_CONFIG.contactEmail) {
+    link.href = `mailto:${SITE_CONFIG.contactEmail}`;
+    link.textContent = SITE_CONFIG.contactEmail;
+  } else link.hidden = true;
 });
 
 document.querySelectorAll("[data-social-facebook]").forEach((link) => {
-  link.href = SITE_CONFIG.facebookUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
+  if (SITE_CONFIG.facebookUrl) {
+    link.href = SITE_CONFIG.facebookUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  } else link.hidden = true;
 });
 
 document.querySelectorAll("[data-social-instagram]").forEach((link) => {
-  link.href = SITE_CONFIG.instagramUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
+  if (SITE_CONFIG.instagramUrl) {
+    link.href = SITE_CONFIG.instagramUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  } else link.hidden = true;
 });
 
 const year = document.querySelector("#current-year");
@@ -136,6 +139,10 @@ if (contactForm && formFeedback) {
       "",
       String(formData.get("message"))
     ].join("\n");
+    if (!SITE_CONFIG.contactEmail) {
+      formFeedback.textContent = "Email enquiries are not configured yet. Please add the business email in SITE_CONFIG before launch.";
+      return;
+    }
     const mailtoUrl = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
     window.location.href = mailtoUrl;
     formFeedback.textContent = "Your email app should open with your message ready to send.";
@@ -153,7 +160,7 @@ if (projectGrid) {
         <iframe data-src="${project.url}" title="${previewTitle}" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
       </div>
       <div class="project-content">
-        <div class="project-meta"><span class="project-tag">${project.niche}</span><span class="card-label">SAMPLE ${String(index + 1).padStart(2, "0")}</span></div>
+        <div class="project-meta"><span class="project-tag">${project.niche}</span><span class="card-label">DEMO ${String(index + 1).padStart(2, "0")}</span></div>
         <h2>${project.name}</h2><p>${project.description}</p>
         <div class="project-actions"><a class="button button-outline" href="${project.url}" target="_blank" rel="noopener">View live sample <span aria-hidden="true">↗</span></a><button class="button" type="button" data-open-preview="${index}">Quick preview</button></div>
       </div>`;
