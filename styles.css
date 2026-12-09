@@ -269,6 +269,23 @@ h2 { margin-bottom: 1rem; font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 80
 .price-features li { font-size: .77rem; }
 .pricing-note { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 1.5rem 0 0; color: var(--muted); font-size: .78rem; text-align: center; }
 .pricing-note span { color: var(--teal-dark); }
+.price-value { font-size: clamp(1.4rem, 2vw, 1.7rem); letter-spacing: -.045em; }
+.price-card .price-features { gap: .55rem; }
+.additional-services, .pricing-policies { margin-top: 3rem; border: 1px solid var(--line); border-radius: var(--radius-md); padding: clamp(1.25rem, 3vw, 2rem); background: var(--white); }
+.additional-services h3, .pricing-policies h3 { margin-bottom: 1rem; font-size: 1.25rem; }
+.additional-service-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2rem; margin: 0; padding: 0; list-style: none; }
+.additional-service-list li { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: .8rem 0; color: var(--slate); font-size: .85rem; }
+.additional-service-list li span { font-weight: 600; }
+.additional-service-list small { display: block; color: var(--muted); font-size: .72rem; font-weight: 400; }
+.additional-service-list b { color: var(--navy); text-align: right; white-space: nowrap; }
+.policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.policy-grid article { border-radius: 10px; padding: 1rem; background: var(--off-white); }
+.policy-grid h4 { margin: 0 0 .35rem; color: var(--navy); font-family: var(--font-heading); font-size: .88rem; }
+.policy-grid p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.6; }
+.care-section { background: var(--white); }
+.care-grid .price-card { box-shadow: var(--shadow-soft); }
+.care-grid .price-popular { background: linear-gradient(160deg, #fbfefd, #fff); }
+.retainer-policies { background: var(--off-white); }
 
 .about-section { overflow: hidden; background: var(--white); }
 .about-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(3rem, 9vw, 8rem); }
@@ -329,11 +346,19 @@ h2 { margin-bottom: 1rem; font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 80
 .form-heading p { margin: 0; color: var(--muted); font-size: .75rem; }
 .contact-form label { display: block; margin: .85rem 0 .35rem; color: #34445a; font-size: .75rem; font-weight: 700; }
 .contact-form input, .contact-form textarea { width: 100%; border: 1px solid #dce4eb; border-radius: 8px; padding: .7rem .8rem; color: var(--slate); background: #fbfcfd; font-size: .82rem; transition: border-color .2s ease, box-shadow .2s ease; }
+.contact-form select { width: 100%; min-height: 44px; border: 1px solid #dce4eb; border-radius: 8px; padding: .62rem .8rem; color: var(--slate); background: #fbfcfd; font-size: .82rem; }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: #9aa6b2; }
-.contact-form input:focus, .contact-form textarea:focus { border-color: var(--teal-dark); outline: none; box-shadow: 0 0 0 3px rgba(20, 184, 166, .12); }
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { border-color: var(--teal-dark); outline: none; box-shadow: 0 0 0 3px rgba(20, 184, 166, .12); }
 .contact-form textarea { min-height: 92px; resize: vertical; }
 .form-submit { width: 100%; margin-top: 1rem; }
 .form-feedback { min-height: 1.4em; margin: .5rem 0 0; color: var(--teal-dark); font-size: .76rem; }
+.form-feedback.is-error { color: #a12626; }
+.field-error { display: block; min-height: 0; color: #a12626; font-size: .72rem; }
+.field-error:not(:empty) { margin-top: .25rem; }
+.contact-form [aria-invalid="true"] { border-color: #a12626; }
+.contact-form [aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(161, 38, 38, .12); }
+.botcheck-field { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; }
+.form-submit:disabled { cursor: wait; opacity: .7; transform: none; }
 .form-privacy { margin: .1rem 0 0; color: #8995a2; font-size: .65rem; text-align: center; }
 
 .site-footer { color: #c4cfda; background: #08182c; }
@@ -429,6 +454,8 @@ h2 { margin-bottom: 1rem; font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 80
   .work-screen-copy strong { font-size: 1.6rem; }
   .price-card { padding: 1.45rem; }
   .price-description { min-height: 0; }
+  .additional-service-list, .policy-grid { grid-template-columns: 1fr; }
+  .additional-services, .pricing-policies { margin-top: 2rem; padding: 1.1rem; }
   .about-layout { grid-template-columns: 1fr; gap: 2.5rem; }
   .about-visual { min-height: 330px; }
   .about-photo { width: min(280px, 76%); }

@@ -126,26 +126,76 @@ const contactForm = document.querySelector("#contact-form");
 const formFeedback = document.querySelector("#form-feedback");
 
 if (contactForm && formFeedback) {
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const requiredFields = [
+    { input: contactForm.elements.name, error: contactForm.querySelector("#name-error") },
+    { input: contactForm.elements.email, error: contactForm.querySelector("#email-error") },
+    { input: contactForm.elements.service_required, error: contactForm.querySelector("#service-error") },
+    { input: contactForm.elements.project_details, error: contactForm.querySelector("#details-error") }
+  ];
+
+  const validateField = ({ input, error }) => {
+    let message = "";
+    if (!input.value.trim()) message = "This field is required.";
+    else if (input.type === "email" && !input.validity.valid) message = "Enter a valid email address.";
+    error.textContent = message;
+    input.setAttribute("aria-invalid", String(Boolean(message)));
+    return !message;
+  };
+
+  requiredFields.forEach((field) => {
+    field.input.addEventListener("blur", () => validateField(field));
+    field.input.addEventListener("input", () => {
+      if (field.input.getAttribute("aria-invalid") === "true") validateField(field);
+    });
+    field.input.addEventListener("change", () => {
+      if (field.input.getAttribute("aria-invalid") === "true") validateField(field);
+    });
+  });
+
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (!contactForm.reportValidity()) return;
-
-    const formData = new FormData(contactForm);
-    const subject = `Website enquiry from ${formData.get("name")}`;
-    const message = [
-      `Name: ${formData.get("name")}`,
-      `Practice: ${formData.get("practice")}`,
-      `Phone: ${formData.get("phone")}`,
-      "",
-      String(formData.get("message"))
-    ].join("\n");
-    if (!SITE_CONFIG.contactEmail) {
-      formFeedback.textContent = "Email enquiries are not configured yet. Please add the business email in SITE_CONFIG before launch.";
+    if (submitButton.disabled) return;
+    formFeedback.textContent = "";
+    formFeedback.classList.remove("is-error");
+    const isValid = requiredFields.map(validateField).every(Boolean);
+    if (!isValid) {
+      formFeedback.textContent = "Please check the highlighted fields and try again.";
+      const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
       return;
     }
-    const mailtoUrl = `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-    window.location.href = mailtoUrl;
-    formFeedback.textContent = "Your email app should open with your message ready to send.";
+
+    submitButton.disabled = true;
+    submitButton.setAttribute("aria-busy", "true");
+    submitButton.dataset.originalText = submitButton.textContent;
+    submitButton.textContent = "Sending enquiry…";
+    const formData = new FormData(contactForm);
+
+    fetch("https://api.web3forms.com/submit", { method: "POST", body: formData })
+      .then(async (response) => {
+        let result;
+        try { result = await response.json(); } catch { result = null; }
+        if (!response.ok || !result?.success) {
+          throw new Error(result?.message || "We couldn’t send your enquiry right now.");
+        }
+        contactForm.reset();
+        requiredFields.forEach(({ input, error }) => {
+          error.textContent = "";
+          input.removeAttribute("aria-invalid");
+        });
+        formFeedback.classList.remove("is-error");
+        formFeedback.textContent = "Thanks, your enquiry has been sent. We’ll be in touch soon.";
+      })
+      .catch((error) => {
+        formFeedback.classList.add("is-error");
+        formFeedback.textContent = `${error.message} Your details are still here; please try again.`;
+      })
+      .finally(() => {
+        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-busy");
+        submitButton.textContent = submitButton.dataset.originalText || "Send enquiry";
+      });
   });
 }
 
