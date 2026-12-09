@@ -130,6 +130,8 @@ if (contactForm && formFeedback) {
   const requiredFields = [
     { input: contactForm.elements.name, error: contactForm.querySelector("#name-error") },
     { input: contactForm.elements.email, error: contactForm.querySelector("#email-error") },
+    { input: contactForm.elements.phone, error: contactForm.querySelector("#phone-error") },
+    { input: contactForm.elements.preferred_contact_method, error: contactForm.querySelector("#preferred-contact-error") },
     { input: contactForm.elements.service_required, error: contactForm.querySelector("#service-error") },
     { input: contactForm.elements.project_details, error: contactForm.querySelector("#details-error") }
   ];
@@ -138,6 +140,10 @@ if (contactForm && formFeedback) {
     let message = "";
     if (!input.value.trim()) message = "This field is required.";
     else if (input.type === "email" && !input.validity.valid) message = "Enter a valid email address.";
+    else if (input.name === "phone") {
+      const digitCount = input.value.replace(/\D/g, "").length;
+      if (digitCount < 7 || digitCount > 15) message = "Enter a phone number with 7 to 15 digits.";
+    }
     error.textContent = message;
     input.setAttribute("aria-invalid", String(Boolean(message)));
     return !message;
