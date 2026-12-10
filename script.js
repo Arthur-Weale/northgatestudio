@@ -125,6 +125,16 @@ if (year) year.textContent = String(new Date().getFullYear());
 const contactForm = document.querySelector("#contact-form");
 const formFeedback = document.querySelector("#form-feedback");
 
+document.querySelectorAll("[data-marketing-enquiry]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const serviceField = contactForm?.elements.service_required;
+    const detailsField = contactForm?.elements.project_details;
+    if (serviceField) serviceField.value = "Marketing & social media management";
+    if (detailsField) detailsField.value = `I'm interested in the ${link.dataset.marketingEnquiry} marketing package.`;
+    if (contactForm && detailsField) detailsField.focus({ preventScroll: true });
+  });
+});
+
 if (contactForm && formFeedback) {
   const submitButton = contactForm.querySelector('button[type="submit"]');
   const requiredFields = [
