@@ -1,0 +1,85 @@
+# Northgate Studio
+
+> Northgate Studio is an independent web studio in South Africa. It builds websites and adds online booking for small, appointment-based businesses such as dental practices, physiotherapists, wellness clinics, salons and beauty businesses. It also offers monthly website care plans and Instagram/Facebook social media management. All prices are in South African rand (ZAR).
+
+Key facts:
+
+- Founder and developer: Arthur.
+- Service area: South Africa. Projects are run remotely (calls, WhatsApp, email).
+- Website packages: R2,499, R5,499 or R8,499, paid once-off.
+- Booking can be added to an existing website as a standalone service, from R1,500.
+- Clients own their domain, hosting and website.
+- The projects on the Work page are demo concepts, not client work. They are not testimonials.
+- The published website and policy pages take precedence over this file.
+
+## Website packages (once-off)
+
+Delivery estimates start once the client has supplied content and materials.
+
+- **Starter Website: R2,499.** One page with up to 5 content sections. Mobile-responsive design, about/services/contact information, WhatsApp contact button, basic SEO setup and contact/social links. Delivery in about 5–7 business days.
+- **Business Website: R5,499.** Up to 5 pages. Customised mobile-responsive design, services and about pages, contact page and enquiry links, WhatsApp integration, basic on-page SEO, and Google Maps where relevant. Delivery in about 7–12 business days.
+- **Appointment Website: R8,499.** Up to 7 pages. Customised design, services and practitioner/team presentation, contact and enquiry functionality, WhatsApp integration, booking calls to action, and one suitable third-party booking platform configured. Basic on-page SEO. Delivery in about 10–15 business days.
+
+## Additional website services
+
+- Standalone booking integration (for an existing website): from R1,500
+- Website redesign: from R3,500
+- Additional website page: R500
+- Custom functionality: quoted separately
+
+Hosting, domain registration and booking-platform subscriptions are paid separately by the client.
+
+## Website care plans (monthly, optional)
+
+- **Essential Care: R299/month.** Monthly health check, broken-link and enquiry-form checks, basic security and availability checks where the hosting supports them, up to 15 minutes of small content updates, and email support.
+- **Business Care: R599/month.** Everything in Essential Care, up to 60 minutes of updates in total, text/image/service changes, a monthly performance check, priority support and a monthly maintenance summary.
+- **Growth Care: R1,199/month.** Everything in Business Care, up to 2 hours of updates in total (not in addition to Business Care's hour), promotional and landing-page updates, and booking-link and booking-flow checks.
+
+Plan terms:
+
+- Paid monthly in advance, and cancellable with 30 days' notice.
+- Unused time does not roll over.
+- No 24/7 emergency support.
+- Websites built elsewhere need a technical inspection and a one-time onboarding fee first.
+
+## Marketing and social media management (monthly, optional)
+
+These packages cover Instagram and Facebook, and can be bought without a website project.
+
+- **Starter Social: R1,800/month.** 8 posts per month, captions and copywriting, scheduling and publishing, and basic comment and message monitoring within agreed business hours.
+- **Growth: R3,500/month.** Everything in Starter Social, 12 posts per month, management of one Meta advertising campaign, and a monthly performance report.
+- **Premium: R5,500/month.** Everything in Growth, up to 20 posts per month including stories, management of up to two Meta campaigns, monthly strategy and planning, and more detailed reporting.
+
+Advertising spend is paid by the client directly to Meta and is not part of the management fee. Results are not guaranteed.
+
+## How a project works
+
+1. Free 15-minute discovery call, or an enquiry through the website form.
+2. Proposal with scope, pricing and next steps.
+3. 50% deposit before work begins.
+4. Design and build, with two revision rounds within the agreed scope.
+5. Remaining 50% paid before the website goes live.
+
+Clients supply their text, business information, logos and branding. Extensive copywriting is not included. Work outside the agreed scope is quoted separately.
+
+## Pages
+
+- [Homepage](https://northgatestudio.co.za/): services, packages, care plans, marketing packages, FAQ and the enquiry form
+- [Work](https://northgatestudio.co.za/work/): demo website concepts for a dental practice, a physiotherapy clinic and a gym
+- [Policies overview](https://northgatestudio.co.za/policies/): index of all business policies
+
+## Policies
+
+- [Terms of Service](https://northgatestudio.co.za/terms-of-service/)
+- [Pricing and Payment Policy](https://northgatestudio.co.za/pricing-and-payment-policy/): deposits, final payment and what prices exclude
+- [Revisions and Content Policy](https://northgatestudio.co.za/revisions-and-content-policy/): revision rounds and client-supplied content
+- [Website Care Policy](https://northgatestudio.co.za/website-care-policy/): care plan inclusions, cancellation and exclusions
+- [Third-Party Services Policy](https://northgatestudio.co.za/third-party-services-policy/): booking platforms, hosting, domains and Meta
+- [Privacy Policy](https://northgatestudio.co.za/privacy-policy/)
+
+## Contact
+
+- [Book a free discovery call](https://calendar.app.google/uX8H6k63UsRtKRHt8)
+- Enquiry form: https://northgatestudio.co.za/#contact
+- Email: arthurweale25@gmail.com
+- WhatsApp: +27 62 369 0534
